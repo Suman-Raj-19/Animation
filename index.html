@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Jinni — Happy Christmas, from your Juju</title>
+  <meta name="description" content="A little Christmas love letter & 15-rose bouquet coded specially for Jinni, from your Juju." />
+  <meta property="og:title" content="For Jinni — Happy Christmas, from your Juju" />
+  <meta property="og:description" content="Tap to open a little letter & a bouquet of 15 roses written just for you." />
+  <meta property="og:image" content="assets/hero_rose.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Centered 9:16 stage on desktop, full edge-to-edge on mobile -->
+  <main class="reel-shell" id="reelShell">
+    <section class="stage-wrap" id="stageWrap">
+      <canvas id="artCanvas" aria-label="Romantic animated love letter and 15-rose bouquet"></canvas>
+
+      <!-- Top romantic italic serif caption -->
+      <div class="top-caption" id="topCaption" aria-live="polite"></div>
+
+      <!-- Subtle floating controls (appear after opening) -->
+      <div class="top-controls" id="topControls" hidden>
+        <button id="btnMusic" class="icon-btn" title="Mute / Unmute music" aria-label="Toggle music">
+          <span id="musicIcon">♫</span>
+        </button>
+        <button id="btnCode" class="icon-btn" title="Toggle code panel" aria-label="Toggle code panel">
+          &lt;/&gt;
+        </button>
+        <button id="btnReplay" class="icon-btn" title="Replay from start" aria-label="Replay">
+          ↻
+        </button>
+      </div>
+
+      <!-- Interactive Cream Parchment Love Letter Overlay (Scene 3: crisp text + click to navigate!) -->
+      <div class="letter-overlay" id="letterOverlay" hidden>
+        <div class="parchment-card" id="parchmentCard">
+          <div class="dotted-frame">
+            <span class="corner-diamond tl"></span>
+            <span class="corner-diamond tr"></span>
+            <span class="corner-diamond bl"></span>
+            <span class="corner-diamond br"></span>
+
+            <p class="letter-header" id="letterHeader"></p>
+            <div class="header-rule"></div>
+
+            <div class="letter-body" id="letterBody"></div>
+
+            <div class="letter-footer" id="letterFooter" hidden>
+              <div class="footer-rule"></div>
+              <p class="footer-text" id="footerText"></p>
+              <div class="beating-heart" aria-hidden="true">❤</div>
+            </div>
+
+            <div class="letter-nav">
+              <button class="nav-pill" id="btnPrevPage" type="button" aria-label="Previous page">‹</button>
+              <div class="page-dots" id="pageDots"></div>
+              <button class="nav-pill" id="btnNextPage" type="button" aria-label="Next page">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gentle bottom progress bar + quick scene tap strip -->
+      <div class="progress-rail" id="progressRail" hidden>
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Opening Wax-Seal Envelope Curtain (unlocks song autoplay cleanly on phones & desktop!) -->
+      <div class="open-curtain" id="openCurtain">
+        <p class="curtain-eyebrow">merry christmas, jinni</p>
+        <h1 class="curtain-title">A little letter,<br />coded just for you.</h1>
+        <button class="seal-btn" id="btnOpen" type="button">
+          <span class="seal-heart">❤</span>
+          <span class="seal-label">Tap to open</span>
+        </button>
+        <p class="curtain-sub">from your Juju &nbsp;•&nbsp; turn sound on ♪</p>
+      </div>
+    </section>
+
+    <!-- Bottom ~30% Live-Typing Dark-Mode Python IDE -->
+    <aside class="ide-panel" id="idePanel" aria-label="Live Python code view">
+      <div class="ide-body" id="ideBody"></div>
+    </aside>
+  </main>
+
+  <audio id="bgmAudio" preload="auto" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>

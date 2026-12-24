@@ -1,0 +1,9 @@
+Drop your downloaded "Ruposh - Wajhi Farooki" MP3 file right here and rename it to:
+
+    ruposh.mp3
+
+So the final path is:
+
+    assets/ruposh.mp3
+
+The website will automatically play it the moment Jinni taps "Tap to open"!
