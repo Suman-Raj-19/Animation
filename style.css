@@ -55,7 +55,6 @@ body {
   overflow: hidden;
 }
 
-/* Desktop: crisp floating 9:16 phone frame with gentle rose-gold glow */
 @media (min-aspect-ratio: 3/4) {
   .reel-shell {
     height: min(96dvh, 920px);
@@ -75,6 +74,12 @@ body {
   width: 100%;
   overflow: hidden;
   background: var(--stage-bg);
+  touch-action: none;
+  cursor: grab;
+}
+
+.stage-wrap:active {
+  cursor: grabbing;
 }
 
 #artCanvas {
@@ -86,16 +91,16 @@ body {
 /* Top romantic italic serif caption */
 .top-caption {
   position: absolute;
-  top: clamp(18px, 4.2%, 38px);
+  top: clamp(16px, 3.8%, 34px);
   left: 16px;
   right: 16px;
   text-align: center;
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
-  font-size: clamp(17px, 4.3vw, 24px);
+  font-size: clamp(16.5px, 4.1vw, 22.5px);
   letter-spacing: 0.01em;
   color: rgba(246, 232, 214, 0.96);
-  text-shadow: 0 0 18px rgba(245, 200, 175, 0.38);
+  text-shadow: 0 0 18px rgba(245, 200, 175, 0.42);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.45s ease;
@@ -104,7 +109,7 @@ body {
 
 @media (min-aspect-ratio: 3/4) {
   .top-caption {
-    font-size: clamp(16px, 2.3dvh, 23px);
+    font-size: clamp(15.5px, 2.2dvh, 22px);
   }
 }
 
@@ -112,14 +117,34 @@ body {
   opacity: 1;
 }
 
-/* Subtle floating controls cleanly tucked bottom-right of stage (zero caption overlap!) */
+/* Whisper-subtle 3D swipe hint */
+.tilt-hint {
+  position: absolute;
+  top: clamp(46px, 8.6%, 68px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(242, 212, 178, 0.62);
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.6s ease;
+}
+
+.tilt-hint.faded {
+  opacity: 0;
+}
+
+/* Subtle floating controls cleanly bottom-right of stage */
 .top-controls {
   position: absolute;
   bottom: 12px;
   right: 12px;
   display: flex;
   gap: 6px;
-  z-index: 12;
+  z-index: 16;
 }
 
 .icon-btn {
@@ -127,10 +152,10 @@ body {
   min-width: 30px;
   padding: 0 8px;
   border-radius: 999px;
-  border: 1px solid rgba(240, 210, 190, 0.22);
-  background: rgba(14, 8, 14, 0.56);
+  border: 1px solid rgba(240, 210, 190, 0.24);
+  background: rgba(14, 8, 14, 0.62);
   backdrop-filter: blur(8px);
-  color: rgba(246, 232, 214, 0.86);
+  color: rgba(246, 232, 214, 0.9);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
   cursor: pointer;
@@ -138,8 +163,8 @@ body {
 }
 
 .icon-btn:hover {
-  background: rgba(120, 32, 48, 0.45);
-  border-color: rgba(246, 210, 180, 0.48);
+  background: rgba(120, 32, 48, 0.5);
+  border-color: rgba(246, 210, 180, 0.52);
 }
 
 .icon-btn:active {
@@ -150,7 +175,136 @@ body {
   opacity: 0.48;
 }
 
-/* Opening Wax Seal Curtain */
+/* STEP 1: Secret Lock Screen */
+.lock-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, rgba(148, 28, 52, 0.24), rgba(4, 2, 6, 0.86) 68%);
+  backdrop-filter: blur(4px);
+  cursor: default;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.lock-curtain.unlocking {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 22px 24px;
+  border-radius: 22px;
+  text-align: center;
+  background: rgba(18, 10, 16, 0.78);
+  border: 1px solid rgba(242, 198, 170, 0.28);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 42px rgba(190, 38, 66, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.lock-card.shake {
+  animation: cardShake 0.42s ease;
+}
+
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(5px); }
+}
+
+.lock-icon {
+  font-size: 26px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 12px rgba(235, 190, 130, 0.45));
+}
+
+.lock-title {
+  margin: 0 0 8px;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(21px, 5.2vw, 26px);
+  color: #f8ebdc;
+}
+
+.lock-hint {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  color: rgba(236, 206, 182, 0.76);
+  letter-spacing: 0.02em;
+}
+
+.lock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lock-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 198, 170, 0.28);
+  background: rgba(8, 5, 10, 0.76);
+  color: #fff2e6;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lock-input:focus {
+  border-color: rgba(232, 118, 132, 0.75);
+  box-shadow: 0 0 0 3px rgba(210, 62, 86, 0.18);
+}
+
+.lock-input::placeholder {
+  color: rgba(220, 188, 176, 0.42);
+}
+
+.lock-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 214, 180, 0.42);
+  background: linear-gradient(135deg, #c4364d, #8a1d32);
+  color: #fff6ec;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(178, 30, 56, 0.36);
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.lock-btn:hover {
+  filter: brightness(1.08);
+}
+
+.lock-btn:active {
+  transform: scale(0.97);
+}
+
+.lock-error {
+  margin: 10px 0 0;
+  min-height: 16px;
+  font-size: 12px;
+  font-style: italic;
+  color: #f48c99;
+}
+
+/* STEP 2: Opening Wax Seal Curtain */
 .open-curtain {
   position: absolute;
   inset: 0;
@@ -161,8 +315,8 @@ body {
   justify-content: center;
   padding: 28px;
   text-align: center;
-  background:
-    radial-gradient(circle at 50% 48%, rgba(155, 28, 52, 0.28), rgba(4, 2, 6, 0.96) 66%);
+  background: radial-gradient(circle at 50% 48%, rgba(155, 28, 52, 0.28), rgba(4, 2, 6, 0.92) 68%);
+  cursor: default;
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
@@ -175,9 +329,9 @@ body {
 .curtain-eyebrow {
   margin: 0 0 10px;
   font-style: italic;
-  font-size: 14px;
+  font-size: 13.5px;
   letter-spacing: 0.16em;
-  color: rgba(235, 198, 152, 0.82);
+  color: rgba(235, 198, 152, 0.85);
 }
 
 .curtain-title {
@@ -219,9 +373,6 @@ body {
 
 .seal-btn:hover {
   transform: scale(1.06);
-  box-shadow:
-    0 14px 44px rgba(215, 42, 72, 0.56),
-    0 0 0 14px rgba(215, 42, 72, 0.14);
 }
 
 .seal-heart {
@@ -240,7 +391,7 @@ body {
   margin: 26px 0 0;
   font-size: 12px;
   letter-spacing: 0.08em;
-  color: rgba(235, 210, 195, 0.62);
+  color: rgba(235, 210, 195, 0.65);
 }
 
 @keyframes sealPulse {
@@ -256,14 +407,14 @@ body {
   }
 }
 
-/* Interactive Parchment Love Letter (Scene 3) */
+/* Interactive Parchment Love Letter (Scene 3 — Tap card to pause!) */
 .letter-overlay {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 58px 18px 22px;
+  padding: 56px 18px 20px;
   z-index: 9;
   pointer-events: none;
   opacity: 0;
@@ -287,7 +438,15 @@ body {
     0 24px 60px rgba(0, 0, 0, 0.68),
     0 0 42px rgba(218, 128, 118, 0.22);
   color: #2e2326;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  cursor: pointer;
+  transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.25s ease;
+}
+
+.parchment-card.paused {
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    0 0 0 2px rgba(226, 166, 108, 0.55),
+    0 0 44px rgba(226, 166, 108, 0.26);
 }
 
 .parchment-card.turning {
@@ -299,7 +458,7 @@ body {
   position: relative;
   border: 1.5px dotted rgba(182, 118, 116, 0.85);
   border-radius: 13px;
-  padding: 20px 18px 16px;
+  padding: 18px 16px 14px;
   text-align: center;
 }
 
@@ -326,33 +485,33 @@ body {
 .header-rule {
   width: 96px;
   height: 1px;
-  margin: 8px auto 14px;
+  margin: 7px auto 12px;
   background: rgba(192, 152, 134, 0.62);
 }
 
 .letter-body {
-  min-height: 196px;
+  min-height: 188px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  font-size: clamp(13.5px, 3.6vw, 16px);
-  line-height: 1.52;
+  font-size: clamp(13.2px, 3.5vw, 15.8px);
+  line-height: 1.5;
 }
 
 @media (min-aspect-ratio: 3/4) {
   .letter-body {
-    font-size: clamp(13.5px, 1.95dvh, 16.5px);
+    font-size: clamp(13px, 1.9dvh, 16px);
   }
 }
 
 .letter-line {
   margin: 0;
-  min-height: 1.3em;
+  min-height: 1.28em;
 }
 
 .letter-line.spacer {
-  min-height: 0.55em;
+  min-height: 0.5em;
 }
 
 .letter-line.accent {
@@ -375,26 +534,25 @@ body {
 }
 
 .letter-footer {
-  margin-top: 10px;
+  margin-top: 9px;
 }
 
 .footer-rule {
   width: 140px;
   height: 1px;
-  margin: 0 auto 10px;
+  margin: 0 auto 8px;
   background: rgba(198, 146, 98, 0.7);
 }
 
 .footer-text {
   margin: 0;
   font-style: italic;
-  font-size: clamp(13.5px, 3.5vw, 16px);
+  font-size: clamp(13.2px, 3.4vw, 15.8px);
   color: #a82a3c;
-  font-weight: 500;
 }
 
 .beating-heart {
-  margin-top: 5px;
+  margin-top: 4px;
   font-size: 16px;
   color: #b62a3e;
   display: inline-block;
@@ -408,8 +566,25 @@ body {
   48% { transform: scale(1.16); }
 }
 
+.pause-hint {
+  margin: 8px auto 0;
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: #8f6c62;
+  background: rgba(182, 118, 116, 0.12);
+}
+
+.parchment-card.paused .pause-hint {
+  color: #fff8f0;
+  background: #a23648;
+}
+
 .letter-nav {
-  margin-top: 12px;
+  margin-top: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -421,7 +596,7 @@ body {
   height: 26px;
   border-radius: 50%;
   border: 1px solid rgba(182, 118, 116, 0.45);
-  background: rgba(255, 250, 244, 0.7);
+  background: rgba(255, 250, 244, 0.72);
   color: #8e4652;
   font-size: 15px;
   line-height: 1;
@@ -429,11 +604,6 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.18s;
-}
-
-.nav-pill:hover {
-  background: rgba(182, 70, 86, 0.14);
 }
 
 .page-dots {
@@ -458,6 +628,139 @@ body {
   transform: scale(1.38);
 }
 
+/* Cute Interactive Proposal & Secret YES Card (Scene 6) */
+.proposal-wrap {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 48px;
+  display: flex;
+  justify-content: center;
+  z-index: 14;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proposal-wrap.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.proposal-card,
+.secret-card {
+  width: 100%;
+  max-width: 356px;
+  padding: 13px 16px 14px;
+  border-radius: 16px;
+  text-align: center;
+  background: rgba(16, 9, 14, 0.78);
+  border: 1px solid rgba(242, 198, 168, 0.34);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.62),
+    0 0 32px rgba(210, 62, 86, 0.22);
+  cursor: default;
+}
+
+.proposal-eyebrow {
+  margin: 0 0 4px;
+  font-style: italic;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(235, 198, 152, 0.85);
+}
+
+.proposal-question {
+  margin: 0 0 11px;
+  font-style: italic;
+  font-size: clamp(14.5px, 3.8vw, 17px);
+  color: #fff2e6;
+}
+
+.proposal-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+}
+
+.btn-yes {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 222, 182, 0.55);
+  background: linear-gradient(135deg, #cf3b52, #911e33);
+  color: #fff8f0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(205, 42, 70, 0.42);
+  transition: transform 0.16s ease, filter 0.2s;
+}
+
+.btn-yes:hover {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.btn-no {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 210, 195, 0.28);
+  background: rgba(34, 22, 30, 0.72);
+  color: rgba(235, 212, 200, 0.78);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+
+.secret-card {
+  background: linear-gradient(155deg, rgba(250, 240, 225, 0.96), rgba(242, 224, 202, 0.95));
+  border-color: rgba(204, 152, 92, 0.72);
+  color: #2e2326;
+}
+
+.secret-heart {
+  font-size: 20px;
+  color: #b62a3e;
+  display: inline-block;
+  margin-bottom: 4px;
+  animation: heartBeat 1.2s ease-in-out infinite;
+}
+
+.secret-text {
+  margin: 0 0 10px;
+  font-style: italic;
+  font-size: clamp(12.5px, 3.2vw, 14px);
+  line-height: 1.5;
+  color: #362228;
+  text-wrap: balance;
+}
+
+.secret-sign {
+  color: #a82a3c;
+  font-weight: 600;
+}
+
+.btn-more-hearts {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(176, 56, 72, 0.35);
+  background: rgba(176, 56, 72, 0.12);
+  color: #9e2d40;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
 /* Progress rail */
 .progress-rail {
   position: absolute;
@@ -466,7 +769,7 @@ body {
   bottom: 0;
   height: 2px;
   background: rgba(255, 220, 200, 0.08);
-  z-index: 10;
+  z-index: 12;
 }
 
 .progress-fill {

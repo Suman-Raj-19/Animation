@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>For Jinni — Happy Christmas, from your Juju</title>
-  <meta name="description" content="A little Christmas love letter & 15-rose bouquet coded specially for Jinni, from your Juju." />
+  <meta name="description" content="A private interactive Christmas love letter & 3D 15-rose bouquet coded specially for Jinni, from your Juju." />
   <meta property="og:title" content="For Jinni — Happy Christmas, from your Juju" />
-  <meta property="og:description" content="Tap to open a little letter & a bouquet of 15 roses written just for you." />
+  <meta property="og:description" content="Enter the secret word to unlock your Christmas surprise from Juju." />
   <meta property="og:image" content="assets/hero_rose.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -16,12 +16,15 @@
   <!-- Centered 9:16 stage on desktop, full edge-to-edge on mobile -->
   <main class="reel-shell" id="reelShell">
     <section class="stage-wrap" id="stageWrap">
-      <canvas id="artCanvas" aria-label="Romantic animated love letter and 15-rose bouquet"></canvas>
+      <canvas id="artCanvas" aria-label="Interactive 3D love letter and 15-rose bouquet"></canvas>
 
       <!-- Top romantic italic serif caption -->
       <div class="top-caption" id="topCaption" aria-live="polite"></div>
 
-      <!-- Subtle floating controls (appear after opening) -->
+      <!-- Subtle whisper hint for 3D bouquet interaction -->
+      <div class="tilt-hint" id="tiltHint" hidden>Drag or swipe to tilt in 3D ✦</div>
+
+      <!-- Subtle floating controls cleanly bottom-right of stage -->
       <div class="top-controls" id="topControls" hidden>
         <button id="btnMusic" class="icon-btn" title="Mute / Unmute music" aria-label="Toggle music">
           <span id="musicIcon">♫</span>
@@ -34,9 +37,9 @@
         </button>
       </div>
 
-      <!-- Interactive Cream Parchment Love Letter Overlay (Scene 3: crisp text + click to navigate!) -->
+      <!-- Interactive Cream Parchment Love Letter Overlay (Scene 3 — tap card to pause/resume!) -->
       <div class="letter-overlay" id="letterOverlay" hidden>
-        <div class="parchment-card" id="parchmentCard">
+        <div class="parchment-card" id="parchmentCard" title="Tap card to pause or resume reading">
           <div class="dotted-frame">
             <span class="corner-diamond tl"></span>
             <span class="corner-diamond tr"></span>
@@ -54,6 +57,8 @@
               <div class="beating-heart" aria-hidden="true">❤</div>
             </div>
 
+            <div class="pause-hint" id="pauseHint">tap card to pause</div>
+
             <div class="letter-nav">
               <button class="nav-pill" id="btnPrevPage" type="button" aria-label="Previous page">‹</button>
               <div class="page-dots" id="pageDots"></div>
@@ -63,14 +68,58 @@
         </div>
       </div>
 
-      <!-- Gentle bottom progress bar + quick scene tap strip -->
+      <!-- Cute Interactive Finale Proposal Card (Scene 6) -->
+      <div class="proposal-wrap" id="proposalWrap" hidden>
+        <div class="proposal-card" id="proposalCard">
+          <p class="proposal-eyebrow">ek chhota sa sawaal, jinni...</p>
+          <p class="proposal-question">Will you always stay with your Juju?</p>
+          <div class="proposal-actions" id="proposalActions">
+            <button class="btn-yes" id="btnYes" type="button">Yes, always ❤</button>
+            <button class="btn-no" id="btnNo" type="button">No</button>
+          </div>
+        </div>
+
+        <!-- Secret Message Card Revealed After YES -->
+        <div class="secret-card" id="secretCard" hidden>
+          <div class="secret-heart" aria-hidden="true">❤</div>
+          <p class="secret-text">
+            Thank you for being my favorite part of every day.<br />
+            Merry Christmas, my Jinni! <span class="secret-sign">— Juju</span>
+          </p>
+          <button class="btn-more-hearts" id="btnMoreHearts" type="button">Send more hearts ✦</button>
+        </div>
+      </div>
+
+      <!-- Progress rail -->
       <div class="progress-rail" id="progressRail" hidden>
         <div class="progress-fill" id="progressFill"></div>
       </div>
 
-      <!-- Opening Wax-Seal Envelope Curtain (unlocks song autoplay cleanly on phones & desktop!) -->
-      <div class="open-curtain" id="openCurtain">
-        <p class="curtain-eyebrow">merry christmas, jinni</p>
+      <!-- STEP 1: Secret Lock Screen (only Jinni unlocks it!) -->
+      <div class="lock-curtain" id="lockCurtain">
+        <div class="lock-card" id="lockCard">
+          <div class="lock-icon" aria-hidden="true">🔒</div>
+          <p class="curtain-eyebrow">merry christmas</p>
+          <h1 class="lock-title">A private gift from Juju</h1>
+          <p class="lock-hint">Hint: Who are you to Juju? (3 words)</p>
+          <form class="lock-form" id="lockForm" autocomplete="off">
+            <input
+              type="text"
+              id="lockInput"
+              class="lock-input"
+              placeholder="type secret phrase..."
+              aria-label="Secret password"
+              spellcheck="false"
+            />
+            <button type="submit" class="lock-btn" id="btnUnlock">Unlock ❤</button>
+          </form>
+          <p class="lock-error" id="lockError" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- STEP 2: Wax-Seal Open Curtain (unlocks Ruposh audio cleanly on mobile!) -->
+      <div class="open-curtain" id="openCurtain" hidden>
+        <p class="curtain-eyebrow">unlocked for you, jinni</p>
         <h1 class="curtain-title">A little letter,<br />coded just for you.</h1>
         <button class="seal-btn" id="btnOpen" type="button">
           <span class="seal-heart">❤</span>
